@@ -1,0 +1,27 @@
+﻿<!-- Este archivo define la página de inicio de la aplicación Blazor Login Project,
+     proporcionando enlaces a diferentes interfaces de inicio de sesión. -->
+
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<div class="container">
+    <header class="header">
+        <h1 class="title">Welcome to Blazor Login Project</h1>
+        <h2 class="subtitle">Choose a Login Interface</h2>
+    </header>
+
+    <nav class="navigation"> <!-- Navegación para seleccionar la interfaz de inicio de sesión -->
+        <div class="login-card"> <!-- Tarjeta de login para Radzen -->
+            <a href="/radzen-login" class="login-link">Radzen Login</a> <!-- Enlace a la página de login de Radzen -->
+        </div>
+        
+        <div class="login-card">
+            <a href="/blazorize-login" class="login-link">Blazorise Login</a>
+        </div>
+
+        <div class="login-card">
+            <a href="/fluentui-login" class="login-link">Fluent UI 2 Login</a>
+        </div>
+    </nav>
+</div>

@@ -1,0 +1,45 @@
+﻿<!-- Este archivo define las configuraciones y dependencias del proyecto Blazor WebAssembly,
+     especificando el framework de destino y los paquetes necesarios. -->
+
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  
+  <!-- Grupo de propiedades para configurar el proyecto -->
+  <PropertyGroup>
+    <!-- Especifica el framework de destino: .NET 8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- Habilita las anotaciones de referencia nula (nullable), ayudando a identificar posibles errores de nulidad en tiempo de compilación -->
+    <Nullable>enable</Nullable>
+
+    <!-- Habilita los using implícitos, que automáticamente incluyen los espacios de nombres comunes -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Grupo de elementos para gestionar las dependencias del proyecto -->
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'https' " />
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'http' " />
+  <ItemGroup>
+    <!-- Referencia al paquete Blazorise, que proporciona una serie de componentes para interfaces de usuario -->
+    <PackageReference Include="Blazorise" Version="1.6.1" />
+
+    <!-- Paquete de Bootstrap para Blazorise, añadiendo soporte para estilos y componentes basados en Bootstrap -->
+    <PackageReference Include="Blazorise.Bootstrap" Version="1.6.1" />
+
+    <!-- Paquete de iconos FontAwesome para Blazorise, permitiendo el uso de estos iconos en tu aplicación -->
+    <PackageReference Include="Blazorise.Icons.FontAwesome" Version="1.6.1" />
+
+    <!-- Paquete de Blazor WebAssembly, que es el núcleo de la aplicación Blazor WASM -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.8" />
+
+    <!-- Paquete de servidor de desarrollo para Blazor WebAssembly, necesario para ejecutar la aplicación en modo desarrollo -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.8" PrivateAssets="all" />
+
+    <!-- Paquete Fluent UI, que incluye componentes de Microsoft Fluent UI para Blazor -->
+    <PackageReference Include="Microsoft.Fast.Components.FluentUI" Version="3.7.8" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="4.10.2" />
+
+    <!-- Paquete de Radzen Blazor, que proporciona una colección de componentes para interfaces de usuario interactivas -->
+    <PackageReference Include="Radzen.Blazor" Version="5.2.10" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,43 @@
+<!-- Este archivo define una página de inicio de sesión utilizando Blazorise,
+     con un formulario de edición que permite al usuario ingresar su nombre de usuario y contraseña. -->
+
+@page "/blazorize-login"
+@using Blazorise
+@inject NavigationManager NavigationManager
+
+<h3>Blazorize Login</h3> <!-- Título de la página -->
+
+<!-- Formulario de edición para el inicio de sesión -->
+<EditForm Model="@user" OnValidSubmit="@HandleValidSubmit">
+    <!-- Campo de texto para el nombre de usuario -->
+    <TextEdit @bind-Text="user.Username" Placeholder="Username" />
+    <!-- Campo de texto para la contraseña -->
+    <InputText @bind-Value="user.Password" Placeholder="Password" Type="password" />
+    <!-- Botón para enviar el formulario -->
+    <Button Type="ButtonType.Submit" Color="Color.Primary">Login</Button>
+    <!-- Botón para navegar de regreso a la página de inicio -->
+    <Button Type="ButtonType.Button" Color="Color.Secondary" OnClick="@(() => NavigationManager.NavigateTo("/home"))">Back to Home</Button>
+</EditForm>
+
+@code {
+    // Modelo de usuario para el formulario de inicio de sesión
+    private User user = new User();
+
+    // Maneja el evento de envío válido del formulario
+    private void HandleValidSubmit()
+    {
+        // Verifica si las credenciales son correctas
+        if (user.Username == "admin" && user.Password == "admin")
+        {
+            // Navega a la página en blanco si las credenciales son correctas
+            NavigationManager.NavigateTo("/blank");
+        }
+    }
+
+    // Clase que representa el modelo de usuario
+    public class User
+    {
+        public string Username { get; set; } = string.Empty; // Nombre de usuario
+        public string Password { get; set; } = string.Empty; // Contraseña
+    }
+}

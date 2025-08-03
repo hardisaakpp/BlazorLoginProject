@@ -1,0 +1,33 @@
+<!-- Este archivo define las configuraciones y dependencias del proyecto Blazor WebAssembly,
+     especificando el framework de destino y los paquetes necesarios. -->
+
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <!-- Configuración del proyecto Blazor WebAssembly -->
+
+  <PropertyGroup>
+    <!-- Define el framework de destino -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Habilita las anotaciones de referencia nula -->
+    <Nullable>enable</Nullable>
+    <!-- Habilita los usings implícitos -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Referencia a la biblioteca Blazorise -->
+    <PackageReference Include="Blazorise" Version="1.6.1" />
+    <!-- Referencia al soporte de Bootstrap para Blazorise -->
+    <PackageReference Include="Blazorise.Bootstrap" Version="1.6.1" />
+    <!-- Referencia al soporte de íconos FontAwesome para Blazorise -->
+    <PackageReference Include="Blazorise.Icons.FontAwesome" Version="1.6.1" />
+    <!-- Referencia a los componentes WebAssembly de ASP.NET Core -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.8" />
+    <!-- Referencia al servidor de desarrollo WebAssembly de ASP.NET Core -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.8" PrivateAssets="all" />
+    <!-- Referencia a los componentes Fluent UI de Microsoft -->
+    <PackageReference Include="Microsoft.Fast.Components.FluentUI" Version="3.7.8" />
+    <!-- Referencia a los componentes Blazor de Radzen -->
+    <PackageReference Include="Radzen.Blazor" Version="5.2.10" />
+  </ItemGroup>
+
+</Project>

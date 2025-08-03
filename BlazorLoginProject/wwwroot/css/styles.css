@@ -1,0 +1,14 @@
+/* Este archivo define estilos para el boton de la interfaz Fluent UI 2 */
+
+:root {
+    --presence-available: #13a10e; /* Color de fondo verde */
+    --fill-color: #fbfbfb;           /* Color de texto blanco */
+}
+
+.fluent-button-custom {
+    width: 70%;            
+    font-weight: bold;     
+    border-radius: 12px;   
+    margin-top: 30px;
+}
+

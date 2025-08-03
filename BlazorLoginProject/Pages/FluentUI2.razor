@@ -1,0 +1,79 @@
+@page "/fluentui-login"
+@using Microsoft.Fast.Components.FluentUI
+@using Microsoft.FluentUI.AspNetCore.Components.DesignTokens
+@using Microsoft.Fast.Components.FluentUI.DesignTokens
+@using Microsoft.AspNetCore.Components.Web
+
+@inject NavigationManager Navigation 
+
+<div class="page-background"> <!-- Contenedor principal con fondo personalizado -->
+    <div class="container_acrylic"> <!-- Capa de estilo con efecto acrílico (transparente) -->
+        <div class="container_solid"> <!-- Capa sólida para contener el formulario de login -->
+            <h3 class="title">Iniciar Sesión</h3> <!-- Título de la página de login -->
+            <img src='images/users.png' alt="Login Icon" style="width: 48px; height: 48px;" /> <!-- Ícono de login -->
+
+            <!-- Campo de entrada para el nombre de usuario -->
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <FluentTextField class="fluent-textfield" style="width: 100%; font-size: 13px;"
+                        @bind-Value="username"  Placeholder="Usuario" @onkeydown="HandleKeyDown" /> <!-- Se enlaza el valor del campo con la variable 'username' -->
+                    <span class="material-icons">person</span> <!-- Ícono de usuario al lado del campo -->
+                </div>
+            </div>
+
+            <!-- Campo de entrada para la contraseña -->
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <FluentTextField class="fluent-textfield" style="width: 100%; font-size: 13px;"
+                        @bind-Value="password" Placeholder="Contraseña" TextFieldType="TextFieldType.Password" @onkeydown="HandleKeyDown" /> <!-- Campo de entrada para la contraseña, utilizando TextFieldType.Password para ocultar los caracteres ingresados -->
+                    <span class="material-icons">lock</span> <!-- Ícono de candado al lado del campo de contraseña -->
+                </div>
+            </div>
+
+            <!-- Botón para enviar el formulario de login -->
+            <FluentButton class="fluent-button-custom" BackgroundColor="var(--presence-available)" 
+            Color="var(--fill-color)" @onclick="OnSubmit">Acceder</FluentButton>
+            <!-- Nota: Para modificar el estilo del botón ir a la siguiente ruta: wwwroot/css/styles.css -->
+
+            <!-- Mensaje de error si el login falla -->
+            @if (!string.IsNullOrEmpty(loginError))
+            {
+                <div class="error-message"> <!-- Contenedor del mensaje de error -->
+                    <span class="material-icons">error</span> <!-- Ícono de error -->
+                    <span>@loginError</span> <!-- Mostrar el mensaje de error -->
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string username = string.Empty; // Variable para almacenar el nombre de usuario
+    private string password = string.Empty; // Variable para almacenar la contraseña
+    private string loginError = string.Empty; // Variable para almacenar el mensaje de error
+    // Método que se ejecuta al enviar el formulario de login
+    private void OnSubmit()
+    {
+        // Verificar si las credenciales son 'admin' para usuario y contraseña
+        if (username == "admin" && password == "admin")
+        {
+            // Navegar a la página en blanco si las credenciales son correctas
+            Navigation.NavigateTo("/blank");
+        }
+        else
+        {
+            // Mostrar mensaje de error si las credenciales son incorrectas
+            loginError = "Usuario o contraseña incorrectos";
+        }
+    }
+
+    // Método para manejar el evento de presionar una tecla
+    private void HandleKeyDown(KeyboardEventArgs e)
+    {
+        // Verificar si la tecla presionada es ENTER
+        if (e.Key == "Enter")
+        {
+            OnSubmit(); // Llamar al método OnSubmit si se presiona ENTER
+        }
+    }
+}

@@ -1,0 +1,22 @@
+<!-- Después de iniciar sesión en cualquiera de las 3 interfaces, serás redirigido 
+a una página en blanco con un botón para regresar a la página de inicio. -->
+
+@page "/blank" 
+<!-- Define la ruta de la página -->
+
+<h3>Blank Page</h3>
+
+<!-- Botón que navega a la página de inicio al hacer clic -->
+<button @onclick="NavigateToHome">Go to Home</button>
+
+@code {
+    // Método que navega a la página de inicio
+    private void NavigateToHome()
+    {
+        NavigationManager?.NavigateTo("/"); // Navega a la ruta "/"
+    }
+
+    // Inyección del servicio NavigationManager para manejar la navegación
+    [Inject]
+    private NavigationManager? NavigationManager { get; set; }
+}

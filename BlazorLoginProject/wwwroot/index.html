@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<!-- Este archivo define la estructura básica del documento HTML para la aplicación BlazorLoginProject,
+     incluyendo la importación de archivos CSS y la configuración de la base de enlaces. -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlazorLoginProject</title>
+    
+    <base href="/" /> <!-- Define la base para todos los enlaces relativos en la página -->
+    
+    <!-- Importación de archivos CSS -->
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" /> <!-- Bootstrap para el diseño responsivo -->
+    <link href="css/styles.css" rel="stylesheet" /> <!-- Archivo de estilos personalizado -->
+    <link rel="stylesheet" href="css/app.css" /> <!-- Archivo de estilos adicional (de la app) -->
+    <link rel="icon" type="image/png" href="favicon.png" /> <!-- Ícono de la página -->
+    <link href="BlazorLoginProject.styles.css" rel="stylesheet" /> <!-- Archivo de estilos específico del proyecto -->
+    
+    <!-- Fluent UI para componentes Blazor -->
+    <link href="_content/Microsoft.Fast.Components.FluentUI/css/fast-components.min.css" rel="stylesheet" /> <!-- Fluent UI -->
+    <link rel="stylesheet" href="_content/Microsoft.Fast.Components.FluentUI/css/styles.css" />
+
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Contenedor principal de la aplicación Blazor -->
+    <div id="app">
+        <!-- Indicador de progreso de carga con SVG -->
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" /> <!-- Primer círculo del progreso -->
+            <circle r="40%" cx="50%" cy="50%" /> <!-- Segundo círculo para el progreso dinámico -->
+        </svg>
+        <div class="loading-progress-text"></div> <!-- Texto de progreso de carga -->
+    </div>
+
+    <!-- Mensaje de error de Blazor -->
+    <div id="blazor-error-ui">
+        An unhandled error has occurred. <!-- Mensaje de error -->
+        <a href="" class="reload">Reload</a> <!-- Enlace para recargar la página -->
+        <a class="dismiss">🗙</a> <!-- Botón para cerrar el mensaje -->
+    </div>
+
+    <!-- Scripts para cargar Blazor y Fluent UI -->
+    <script src="_framework/blazor.webassembly.js"></script> <!-- Blazor WebAssembly script -->
+    <script src="_content/Microsoft.Fast.Components.FluentUI/js/fast-components.min.js"></script> <!-- Fluent UI script -->
+</body>
+
+</html>

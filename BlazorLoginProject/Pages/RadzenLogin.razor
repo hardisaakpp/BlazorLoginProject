@@ -1,0 +1,41 @@
+<!-- Este archivo define una página de inicio de sesión utilizando Radzen,
+     con campos de entrada para el nombre de usuario y la contraseña, y maneja la navegación al enviar el formulario. -->
+
+@page "/radzen-login"
+@using Radzen.Blazor
+@using Radzen
+
+<!-- Campo para el nombre de usuario y contraseña, con boton de retorno a pagina home -->
+<h3>Radzen Login</h3>
+<EditForm Model="@user" OnValidSubmit="@HandleValidSubmit">
+    <RadzenTextBox @bind-Value="user.Username" Placeholder="Username" />
+    <RadzenPassword @bind-Value="user.Password" Placeholder="Password" />
+    <RadzenButton ButtonType="ButtonType.Submit" Text="Login" />
+    <RadzenButton Text="Back to Home" Click="@(() => NavigationManager?.NavigateTo("/"))" />
+</EditForm>
+
+@code {
+    // Modelo de usuario para el formulario de inicio de sesión
+    private User user = new User();
+
+    // Inyección del servicio NavigationManager para manejar la navegación
+    [Inject]
+    private NavigationManager? NavigationManager { get; set; }
+
+    // Maneja el evento de envío válido del formulario
+    private void HandleValidSubmit()
+    {
+        // Verifica si las credenciales son correctas
+        if (user.Username == "admin" && user.Password == "admin")
+        {
+            // Navega a la página en blanco si las credenciales son correctas
+            NavigationManager?.NavigateTo("/blank");
+        }
+    }
+    // Clase que representa el modelo de usuario
+    public class User
+    {
+        public string? Username { get; set; }
+        public string? Password { get; set; }
+    }
+}

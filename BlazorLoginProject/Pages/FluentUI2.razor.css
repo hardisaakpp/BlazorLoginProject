@@ -1,0 +1,100 @@
+/* Estilos para el archivo fluentui2 */
+html,
+body {
+  margin: 0; /* Elimina el margen predeterminado */
+  padding: 0; /* Elimina el relleno predeterminado */
+  width: 100%; /* Asegura que ocupen todo el ancho disponible */
+  height: 100%; /* Asegura que ocupen toda la altura disponible */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* Fuente predeterminada */
+}
+
+/* Estilo del body para centrar el contenido en la página */
+body {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+}
+
+/* Contenedor con efecto acrílico (transparente con desenfoque) */
+.container_acrylic {
+  width: 330px; /* Ancho fijo para el contenedor */
+  margin: 50px auto; /* Centra el contenedor horizontalmente y da margen superior */
+  background-color: rgba(233, 239, 243, 0.8); /* Fondo semitransparente */
+  color: rgb(255, 255, 255); /* Color de texto blanco */
+  -webkit-backdrop-filter: blur(14px); /* Efecto de desenfoque en WebKit (Safari) */
+  backdrop-filter: blur(10px); /* Efecto de desenfoque para otros navegadores */
+  padding: 20px; /* Espaciado interior */
+  border-radius: 10px; /* Bordes redondeados */
+  display: flex;
+  justify-content: center; /* Centra los elementos hijos horizontalmente */
+  align-items: center; /* Centra los elementos hijos verticalmente */
+  flex-direction: column; /* Organiza los elementos en columna */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra ligera para dar profundidad */
+}
+
+/* Contenedor interno sólido */
+.container_solid {
+  width: 100%; /* Ocupa el 100% del ancho del contenedor padre */
+  margin: 20px auto; /* Centra el contenedor con un margen superior e inferior */
+  padding: 20px; /* Espaciado interno */
+  background: linear-gradient(
+    to bottom,
+    #76e4ff,
+    #6ed9f4
+  ); /* Fondo con gradiente */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera para dar profundidad */
+  border-radius: 8px; /* Bordes redondeados */
+  display: flex;
+  flex-direction: column; /* Organiza los elementos en columna */
+  align-items: center; /* Centra los elementos hijos horizontalmente */
+}
+
+/* Estilo del título */
+.title {
+  font-size: 24px; /* Tamaño de fuente grande */
+  font-weight: bold; /* Texto en negrita */
+  color: #ffffff; /* Color del texto blanco */
+  text-align: center; /* Centra el texto */
+  margin-bottom: 20px; /* Margen inferior para separar el título del contenido */
+}
+
+/* Agrupación de entradas (input) */
+.input-group {
+  width: 100%; /* Ocupa el 100% del ancho del contenedor padre */
+}
+
+/* Contenedor de los campos de texto e íconos */
+.input-wrapper {
+  display: flex; /* Coloca los elementos en una fila */
+  align-items: center; /* Centra verticalmente el ícono y el campo de texto */
+  width: 100%; /* Ocupa todo el ancho disponible */
+}
+
+/* Estilo del ícono (material-icons) dentro del input-wrapper */
+.input-wrapper .material-icons {
+  padding: 10px; /* Espaciado alrededor del ícono */
+  font-size: 24px; /* Tamaño de ícono */
+  color: #ffffff; /* Color del ícono blanco */
+}
+
+/* Estilo del campo de texto dentro del input-wrapper */
+.input-wrapper .fluent-textfield {
+  flex-grow: 1; /* Permite que el campo de texto ocupe el espacio disponible */
+  padding-right: 10px; /* Espaciado interior a la derecha */
+  border: none; /* Elimina el borde predeterminado */
+  font-size: 14px; /* Tamaño de la fuente del texto */
+  height: 40px; /* Altura del campo de texto */
+}
+
+/* Elimina el borde alrededor del campo de texto al recibir foco */
+.fluent-textfield:focus {
+  outline: none;
+}
+
+/* Estilos adicionales para cada elemento dentro del input-group */
+.input-group > * {
+  width: 100%; /* Asegura que el campo de texto ocupe todo el ancho disponible */
+  padding: 15px; /* Aumenta el relleno del campo de texto */
+  border: none; /* Elimina bordes */
+  border-radius: 5px; /* Bordes redondeados */
+}

@@ -1,0 +1,79 @@
+/* Este archivo define los estilos específicos para la página Home.razor,
+   incluyendo la configuración de fuentes, colores, y el diseño del contenedor principal. */
+   
+/* Define los estilos globales para el body */
+body {
+  font-family: Arial, sans-serif; /* Fuente predeterminada */
+  background-color: #f4f4f4; /* Color de fondo gris claro */
+  margin: 0; /* Sin margen */
+  padding: 0; /* Sin relleno */
+  color: #333; /* Color del texto gris oscuro */
+}
+
+/* Estilo para el contenedor principal */
+.container {
+  max-width: 800px; /* Ancho máximo de 800px */
+  margin: 50px auto; /* Margen superior e inferior de 50px, centrado horizontalmente */
+  padding: 20px; /* Relleno interno de 20px */
+  background-color: #ffffff; /* Color de fondo blanco */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra del contenedor */
+  border-radius: 8px; /* Bordes redondeados de 8px */
+} 
+
+
+/* Estilo para el encabezado */
+.header {
+  text-align: center; /* Alineación centrada del texto */
+  margin-bottom: 30px; /* Margen inferior de 30px */
+}
+
+/* Estilo para el título principal */
+.title {
+  font-size: 2.5em; /* Tamaño de fuente grande */
+  color: #007bff; /* Color azul */
+  margin-bottom: 10px; /* Margen inferior de 10px */
+}
+
+/* Estilo para el subtítulo */
+.subtitle {
+  font-size: 1.5em; /* Tamaño de fuente mediano */
+  color: #555; /* Color gris medio */
+}
+
+/* Estilo para la navegación */
+.navigation {
+  display: flex; /* Utiliza flexbox */
+  flex-direction: column; /* Dirección de los elementos en columna */
+  align-items: center; /* Centra horizontalmente */
+  gap: 20px; /* Espaciado entre tarjetas */
+}
+
+/* Estilo para las tarjetas de login */
+.login-card {
+  width: 100%; /* Hacer que cada tarjeta ocupe el mismo ancho */
+  max-width: 300px; /* Limitar el ancho máximo */
+  background-color: #f8f9fa; /* Color de fondo gris claro */
+  border: 1px solid #ddd; /* Borde gris claro */
+  border-radius: 8px; /* Bordes redondeados de 8px */
+  text-align: center; /* Alineación centrada del texto */
+  padding: 20px; /* Relleno interno de 20px */
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1); /* Sombra de la tarjeta */
+  transition: transform 0.3s, box-shadow 0.3s; /* Transición para transformaciones y sombras */
+}
+
+/* Estilo para las tarjetas de login al pasar el ratón por encima */
+.login-card:hover {
+  transform: translateY(-3px); /* Desplazamiento hacia arriba */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+}
+
+/* Estilo para los enlaces de login */
+.login-link {
+  text-decoration: none; /* Sin subrayado */
+  font-size: 1.2em; /* Tamaño de fuente mediano */
+  color: #007bff; /* Color azul */
+  display: inline-block; /* Hacer que el enlace se comporte como un bloque */
+  transition: color 0.3s; /* Transición para el color */
+  padding: 0; /* Eliminar el padding para quitar el cuadro */
+  margin: 0; /* Eliminar el margen para quitar el cuadro */
+}

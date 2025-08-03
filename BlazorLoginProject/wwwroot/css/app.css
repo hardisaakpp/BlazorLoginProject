@@ -1,0 +1,142 @@
+/* Este archivo define los estilos globales para la aplicación, incluyendo la configuración de fuentes,
+   el fondo del body, y estilos específicos para títulos y enlaces. */
+
+html,
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* Fuente principal */
+}
+
+/* Estilos para el fondo del body */
+body {
+  background-image: url('/images/gradientBackground.jpg'); /* Imagen de fondo */
+  background-size: cover; /* La imagen cubrirá todo el contenedor */
+  background-position: center; /* Posiciona la imagen en el centro */
+  background-repeat: no-repeat; /* Evita que la imagen se repita */
+  min-height: 100vh; /* La imagen cubrirá toda la altura de la ventana */
+  width: 100vw; /* La imagen cubrirá todo el ancho de la ventana */
+  margin: 0; /* Elimina los márgenes predeterminados */
+  padding: 0; /* Elimina el relleno predeterminado */
+}
+
+/* Elimina el contorno cuando un título <h1> recibe foco */
+h1:focus {
+  outline: none;
+}
+
+/* Estilos para enlaces y botones con la clase .btn-link */
+a,
+.btn-link {
+  color: #0071c1; /* Color de texto azul */
+}
+
+/* Estilo para botones primarios */
+.btn-primary {
+  color: #fff; /* Texto blanco */
+  background-color: #1b6ec2; /* Fondo azul oscuro */
+  border-color: #1861ac; /* Color del borde */
+}
+
+/* Estilos cuando los botones o campos de formulario están en foco */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb; /* Sombra blanca con borde azul */
+}
+
+/* Estilo para ajustar el espaciado del contenido */
+.content {
+  padding-top: 1rem; /* Relleno superior */
+}
+
+/* Estilo para entradas válidas modificadas (excluyendo checkboxes) */
+.valid.modified:not([type="checkbox"]) {
+  outline: 1px solid #26b050; /* Borde verde cuando es válido */
+}
+
+/* Estilo para entradas inválidas */
+.invalid {
+  outline: 1px solid red; /* Borde rojo cuando es inválido */
+}
+
+/* Mensaje de validación en color rojo */
+.validation-message {
+  color: red;
+}
+
+/* Estilos para el mensaje de error de Blazor */
+#blazor-error-ui {
+  background: lightyellow; /* Fondo amarillo claro */
+  bottom: 0; /* Posición en la parte inferior */
+  box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2); /* Sombra ligera */
+  display: none; /* Por defecto, está oculto */
+  left: 0;
+  padding: 0.6rem 1.25rem 0.7rem 1.25rem; /* Relleno interno */
+  position: fixed; /* Posición fija en la pantalla */
+  width: 100%; /* Ocupa todo el ancho */
+  z-index: 1000; /* Asegura que esté encima de otros elementos */
+}
+
+/* Estilos para el botón de cerrar en el mensaje de error */
+#blazor-error-ui .dismiss {
+  cursor: pointer; /* Cambia el cursor al estilo "pointer" */
+  position: absolute; /* Posición absoluta para alinear en el mensaje */
+  right: 0.75rem; /* Espaciado a la derecha */
+  top: 0.5rem; /* Espaciado superior */
+}
+
+/* Estilo para la clase de error de Blazor */
+.blazor-error-boundary {
+  background: url(data:image/svg+xml;base64,...) no-repeat 1rem/1.8rem, #b32121; /* Fondo rojo con ícono */
+  padding: 1rem 1rem 1rem 3.7rem; /* Espaciado alrededor */
+  color: white; /* Texto en blanco */
+}
+
+/* Mensaje de error que aparece después de un error de Blazor */
+.blazor-error-boundary::after {
+  content: "An error has occurred."; /* Texto de error */
+}
+
+/* Estilos para el indicador de progreso de carga */
+.loading-progress {
+  position: relative; /* Posición relativa para alinear internamente */
+  display: block; /* Elemento de bloque */
+  width: 8rem; /* Ancho del círculo de carga */
+  height: 8rem; /* Alto del círculo de carga */
+  margin: 20vh auto 1rem auto; /* Centrando vertical y horizontalmente */
+}
+
+/* Estilo del círculo de carga */
+.loading-progress circle {
+  fill: none; /* Sin relleno */
+  stroke: #e0e0e0; /* Color del borde del círculo */
+  stroke-width: 0.6rem; /* Grosor del borde */
+  transform-origin: 50% 50%; /* El centro de transformación está en el centro del círculo */
+  transform: rotate(-90deg); /* Rotación inicial */
+}
+
+/* Estilo del último círculo en la animación de carga */
+.loading-progress circle:last-child {
+  stroke: #1b6ec2; /* Borde del círculo activo en azul */
+  stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%; /* Control del progreso del borde */
+  transition: stroke-dasharray 0.05s ease-in-out; /* Transición suave del progreso */
+}
+
+/* Estilo del texto de progreso de carga */
+.loading-progress-text {
+  position: absolute; /* Posición absoluta para centrar el texto */
+  text-align: center; /* Centrado horizontal del texto */
+  font-weight: bold; /* Texto en negrita */
+  inset: calc(20vh + 3.25rem) 0 auto 0.2rem; /* Posición del texto sobre el círculo */
+}
+
+/* Texto dinámico para el porcentaje de carga */
+.loading-progress-text:after {
+  content: var(--blazor-load-percentage-text, "Loading"); /* Texto de carga o porcentaje */
+}
+
+/* Estilo para el código en etiquetas <code> */
+code {
+  color: #c02d76; /* Color rosa oscuro para código */
+}
